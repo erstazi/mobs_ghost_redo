@@ -1,5 +1,8 @@
 Code license: EUPL V1.2 or later
+- https://joinup.ec.europa.eu/licence/european-union-public-licence-version-12-or-later-eupl
+
 Media (Textures, Models, Sounds) by Blockmen: CC-BY-SA 4.0 International
+- https://creativecommons.org/licenses/by-sa/4.0/deed.en
 
 
 EUROPEAN UNION PUBLIC LICENCE v. 1.2
