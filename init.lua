@@ -220,18 +220,25 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 	end
 })
 
--- Ghost's spawn
+-- Ghost spawn - Check for custom spawn.lua
 
-mobs:spawn({name = "mobs_ghost_redo:ghost",
-	nodes = SPAWNING_NODES,
-	neighbors = {"air"},
-	max_light = 4,
-	interval = 60,
-	chance = SPAWNING_CHANCE,
-	active_object_count = ACTIVE_OBJECTS,
-	min_height = -30912,
-	day_toggle = false
-})
+local MP = minetest.get_modpath(minetest.get_current_modname()) .. "/"
+local input = io.open(MP .. "spawn.lua", "r")
+
+if input then
+	input:close() ; input = nil ; dofile(MP .. "spawn.lua")
+else
+	mobs:spawn({name = "mobs_ghost_redo:ghost",
+		nodes = SPAWNING_NODES,
+		neighbors = {"air"},
+		max_light = 4,
+		interval = 60,
+		chance = SPAWNING_CHANCE,
+		active_object_count = ACTIVE_OBJECTS,
+		min_height = -30912,
+		day_toggle = false
+	})
+end
 
 -- Ghost's egg
 
