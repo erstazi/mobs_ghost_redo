@@ -86,6 +86,7 @@ local DROPS = {{name = (mod_mcl and "mcl_raw_ores:raw_gold" or "default:gold_lum
 -- Entity definition
 
 mobs:register_mob("mobs_ghost_redo:ghost", {
+	description = S("Ghost"),
 	type = "monster",
 	hp_min = 10,
 	hp_max = 20,
@@ -242,8 +243,7 @@ end
 
 -- Ghost's egg
 
-mobs:register_egg("mobs_ghost_redo:ghost", S("Ghost Spawner"),
-	"mobs_ghost_redo_egg_ghost.png", 0)
+mobs:register_egg("mobs_ghost_redo:ghost", S("Ghost"), "mobs_ghost_redo_egg_ghost.png", 0)
 
 -- Alias
 
