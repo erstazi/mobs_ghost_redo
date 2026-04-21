@@ -14,7 +14,9 @@ __Advanced options:__
 Settings -> All Settings -> Mods -> mobs_ghost_redo
 
 'mobs_ghost_redo_daytime_check' Set to True to kill ghosts during daytime only.
+
 'mobs_ghost_redo_bones_only'    Set to True so that ghosts only spawn on bones.
+
 'mobs_ghost_redo_difficulty'    Set to True so that only specific weapons harm ghosts.
 
 
