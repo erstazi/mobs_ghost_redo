@@ -28,18 +28,6 @@ local ghost_daytime_check = core.settings:get_bool("mobs_ghost_redo_daytime_chec
 local ghost_bones_only = core.settings:get_bool("mobs_ghost_redo_bones_only")
 local ghost_difficulty = core.settings:get_bool("mobs_ghost_redo_difficulty")
 
-if ghost_daytime_check == nil then
-	ghost_daytime_check = false
-end
-
-if ghost_bones_only == nil then
-	ghost_bones_only = false
-end
-
-if ghost_difficulty == nil then
-	ghost_difficulty = false
-end
-
 -- Mineclone check
 
 local mod_mcl = core.get_modpath("mcl_core")
@@ -118,7 +106,10 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 	visual = "mesh",
 	visual_size = {x = 1, y = 1},
 	collisionbox = {-0.3, -0.5, -0.3, 0.3, 1.5, 0.3},
-	textures = {"mobs_ghost_redo_ghost.png"},
+	textures = {
+		{"mobs_ghost_redo_ghost.png"},
+		{"mobs_ghost_redo_ghost2.png"}
+	},
 	mesh = "mobs_ghost_redo_ghost_1.b3d",
 	animation = {
 		stand_start = 0, stand_end = 80, stand_speed = 15,
@@ -172,9 +163,7 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 
 				self.light_damage = 0
 
-				self.object:set_properties({
-					light_damage = self.light_damage
-				})
+				self.object:set_properties({light_damage = self.light_damage})
 			end
 
 			if self.spawned == true then
@@ -183,18 +172,14 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 					self.object:remove()
 				else
 					self.spawned = false
-					self.object:set_properties({
-						spawned = self.spawned
-					})
+					self.object:set_properties({spawned = self.spawned})
 				end
 			else
 				if self.counter < 15.0 then
 
 					self.counter = self.counter + dtime
 
-					self.object:set_properties({
-						counter = self.counter
-					})
+					self.object:set_properties({counter = self.counter})
 				else
 
 					if is_daytime() == true then
@@ -202,9 +187,7 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 					else
 						self.counter = 0
 
-						self.object:set_properties({
-							counter = self.counter
-						})
+						self.object:set_properties({counter = self.counter})
 					end
 				end
 			end
@@ -213,9 +196,7 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 
 				self.light_damage = 2
 
-				self.object:set_properties({
-					light_damage = self.light_damage
-				})
+				self.object:set_properties({light_damage = self.light_damage})
 			end
 		end
 	end
