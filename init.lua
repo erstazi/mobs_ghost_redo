@@ -42,22 +42,22 @@ local mob_drops = {{
 -- Entity definition
 
 mobs:register_mob("mobs_ghost_redo:ghost", {
+
+	-- basic settings
 	description = S("Ghost"),
 	type = "monster",
-	attack_type = "dogfight",
-	group_attack = true,
-	attack_animals = true,
-	reach = 4,
-	damage = 4,
-	water_damage = 0,
-	lava_damage = 0,
-	fire_damage = 0,
-	light_damage = 2,
-	suffocation = false,
-	blood_amount = 0,
 	hp_min = 10,
 	hp_max = 20,
 	armor = 100,
+	reach = 4,
+
+	-- attacks
+	attack_type = "dogfight",
+	group_attack = true,
+	attack_animals = true,
+	damage = 4,
+
+	-- model and textures
 	collisionbox = {-0.3, -0.5, -0.3, 0.3, 1.5, 0.3},
 	visual = "mesh",
 	mesh = "mobs_ghost_redo_ghost_1.b3d",
@@ -67,11 +67,26 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 		{"mobs_ghost_redo_ghost2.png"}
 	},
 	glow = 5,
+
+	-- movement
 	walk_velocity = 1,
 	run_velocity = 4,
 	walk_chance = 25,
 	fly = true,
+
+	-- item drops
+	drops = mob_drops,
+
+	-- damage
+	water_damage = 0,
+	lava_damage = 0,
+	fire_damage = 0,
+	light_damage = 2,
+	suffocation = false,
+	blood_amount = 0,
 	view_range = 15,
+
+	-- sounds
 	makes_footstep_sound = false,
 	sounds = {
 		random = "mobs_ghost_redo_ghost_1",
@@ -80,7 +95,8 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 		damage = "mobs_ghost_redo_ghost_hit",
 		death = "mobs_ghost_redo_ghost_death"
 	},
-	drops = mob_drops,
+
+	-- animations
 	animation = {
 		stand_start = 0, stand_end = 80, stand_speed = 15,
 		walk_start = 102, walk_end = 122, walk_speed = 12,
@@ -90,6 +106,7 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 		die_start = 81, die_end = 101, die_speed = 28, die_loop = false
 	},
 
+	-- once spawned check difficulty level and set mob immunity
 	on_spawn = function(self, pos)
 
 		if difficulty then
@@ -123,9 +140,9 @@ mobs:register_mob("mobs_ghost_redo:ghost", {
 	do_custom = function(self, dtime)
 
 		-- 5 second counter
-		self.counter = (self.counter or 0) + dtime
-		if self.counter < 5 then return end
-		self.counter = 0
+		self.temp.daytime_counter = (self.temp.daytime_counter or 0) + dtime
+		if self.temp.daytime_counter < 5 then return end
+		self.temp.daytime_counter = 0
 
 		-- when setting enabled and daytime remove ghost
 		if daytime_check and is_daytime() then
@@ -144,7 +161,6 @@ if input then
 else
 	mobs:spawn({name = "mobs_ghost_redo:ghost",
 		nodes = spawn_nodes,
-		neighbors = {"air"},
 		max_light = 4,
 		interval = 60,
 		chance = spawn_chance,
